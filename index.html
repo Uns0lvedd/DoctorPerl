@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+<script>
+window.__DIAGBUF = [];
+window.__diaglog = function(msg,color){ window.__DIAGBUF.push({msg:String(msg),color:color}); if(window.__renderDiag) window.__renderDiag(); };
+window.onerror = function(m,s,l,c,e){ window.__diaglog("JS ERROR: "+m+" @"+l+":"+c,"#f55"); return false; };
+window.addEventListener("unhandledrejection", function(e){ window.__diaglog("PROMISE REJECT: "+(e.reason&&(e.reason.message||e.reason)),"#fa0"); });
+window.__diaglog("BUILD: iOS-FIX-v4 (2026-08-02T12:55:52.949Z)");
+window.__diaglog("HEAD: logger installed before libraries.");
+</script>
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>לוח פרוצדורות</title>
@@ -591,21 +600,20 @@ if(window.__diaglog){window.__diaglog("PIN supabase: window.supabase="+(typeof w
 </style>
 </head>
 <body>
-<div id="__diag" style="position:fixed;top:0;left:0;right:0;z-index:999999;background:#111;color:#0f0;font:13px/1.45 monospace;padding:10px;direction:ltr;text-align:left;white-space:pre-wrap;max-height:70vh;overflow:auto;">BUILD: iOS-FIX-v3 (2026-08-02T12:51:16.104Z)<br>DIAG: body reached...</div>
+<div id="__diag" style="position:fixed;top:0;left:0;right:0;z-index:999999;background:#111;color:#0f0;font:12px/1.4 monospace;padding:10px;direction:ltr;text-align:left;white-space:pre-wrap;max-height:75vh;overflow:auto;"></div>
 <script>
-(function(){
-  var d=document.getElementById("__diag");
-  function log(msg,color){ if(d){ d.textContent += "\n"+msg; if(color) d.style.color=color; } }
-  window.__diaglog = log;
-  window.onerror = function(m,s,l,c,e){ log("JS ERROR: "+m+" @"+l+":"+c,"#f55"); return false; };
-  window.addEventListener("unhandledrejection", function(e){ log("PROMISE REJECT: "+(e.reason&&(e.reason.message||e.reason)),"#fa0"); });
-  log("DIAG: handlers installed.");
-})();
+window.__renderDiag = function(){
+  var d=document.getElementById("__diag"); if(!d) return;
+  d.textContent = window.__DIAGBUF.map(function(x){return x.msg;}).join("\n");
+  var lastErr = window.__DIAGBUF.filter(function(x){return x.color;}).pop();
+  if(lastErr) d.style.color = lastErr.color;
+};
+window.__renderDiag();
+window.__diaglog("BODY: box created, buffer flushed.");
 </script>
 
 <div id="root"></div>
 
-<script>if(window.__diaglog){window.__diaglog("APP: about to execute... window.supabase="+(typeof window.supabase));}</script>
 <script>/* ===== App (precompiled, iOS-safe) ===== */
 /* resolve all inlined libraries from window explicitly (iOS-safe) */
 var React = window.React;
@@ -1605,7 +1613,6 @@ function DetailModal({
     onClick: () => onDelete(rec.id)
   }, "לחצו שוב לאישור המחיקה"))));
 }
-if(window.__diaglog){window.__diaglog("APP: reached render. SUCCESS.", "#0f0");}
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 </script>
 </body>
